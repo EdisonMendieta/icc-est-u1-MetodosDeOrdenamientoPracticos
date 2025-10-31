@@ -1,13 +1,10 @@
 
 import java.util.Scanner;
 
-public class View {
-    
+public class View {   
     private Scanner scanner;
 
-    // ✅ Proper constructor (no return type)
     public View() {
-        System.out.println("Métodos de Ordenamiento");
         scanner = new Scanner(System.in);
     }
 
@@ -28,21 +25,13 @@ public class View {
                 if (opcion >= 1 && opcion <= max)
                     break;
             } else {
-                scanner.next(); // Consume invalid input
+                scanner.next();
             }
             System.out.println("Opción inválida, intente de nuevo:");
         }
         return opcion;
     }
 
-    // Optional: to close the scanner safely
-    public void close() {
-        if (scanner != null)
-            scanner.close();
-    }
-}
-
-/* 
     public void showOrder(){
         System.out.println("\n--Seleccione el orden  --");
         System.out.println("1 -> Ascendente ");
@@ -50,11 +39,28 @@ public class View {
         System.out.println("Selecccione la opción: ");
 
     }
-    public void showOrderMenu(){
+
+    public void showPasos(){
         System.out.println("\n--quiere mostrar los pasos  --");
         System.out.println("1 -> Si ");
         System.out.println("2 -> No ");
         System.out.println("Selecccione la opción: ");
 
     }
-}*/
+    
+    public  void printArray(int[] numeros) {
+        System.out.print("[");
+        for (int i = 0; i < numeros.length; i++) {
+
+            if (i == numeros.length - 1) {
+                System.out.print(numeros[i]);
+            } else {
+                System.out.print(numeros[i]+ ", ");
+            }
+            
+            
+        }
+        System.out.println("]");
+    }
+
+}
